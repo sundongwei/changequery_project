@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#146b5c">
+  <title>ChangeQuery: Grounded Optical–SAR Disaster Understanding</title>
+  <meta name="description" content="ChangeQuery deciphers building damage from optical–SAR imagery. Explore the DamageQuery benchmark, UG-BDF framework, and real question-answering examples.">
+  <meta property="og:title" content="ChangeQuery · From observations to grounded answers">
+  <meta property="og:description" content="Optical–SAR building damage understanding with the DamageQuery benchmark and uncertainty-guided bidirectional difference fusion.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="results.css">
+  <script src="samples.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="wordmark" href="#" aria-label="ChangeQuery home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="19" height="19" rx="3"/><rect x="10" y="10" width="19" height="19" rx="3"/></svg>ChangeQuery<span class="wordmark-dot">.</span></a>
+      <nav aria-label="Main navigation"><a href="#overview" data-i18n="navOverview">Overview</a><a href="#explore" data-i18n="navDemo">Explore</a><a href="#method" data-i18n="navMethod">Method</a><a href="#results" data-i18n="navResults">Results</a></nav>
+      <button class="language" id="language" aria-label="Switch to Chinese">中文 <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="paper-title">
+      <p class="eyebrow"><span class="status-dot"></span><span data-i18n="eyebrow">OPTICAL–SAR · GROUNDED DISASTER UNDERSTANDING</span></p>
+      <h1 id="paper-title"><span class="title-name">ChangeQuery</span><span class="title-sub" data-i18n="title">Deciphering Building Damage in Compound Disasters with Optical–SAR Imagery</span></h1>
+      <p class="authors"><span>Dongwei Sun</span>, <span>Jing Yao<em>, Senior Member, IEEE</em></span>, <span>Kan Wei</span>, <span>Xiangyong Cao</span>, <span>Chen Wu<em>, Member, IEEE</em></span>, <span>Zhenghui Zhao</span>, <span>Pedram Ghamisi<em>, Senior Member, IEEE</em></span>, <span>Jun Zhou<em>, Fellow, IEEE</em></span>, <span>Jón Atli Benediktsson<em>, Life Fellow, IEEE</em></span></p>
+      <div class="hero-actions"><a class="button primary" href="#explore"><span aria-hidden="true">▷</span><span data-i18n="exploreDemo">Explore examples</span></a><a class="button" href="https://github.com/sundongwei/ChangeQuery" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg><span data-i18n="repository">Repository</span><span aria-hidden="true">↗</span></a></div>
+      <figure class="teaser"><button class="figure-button" data-zoom="assets/paper/overview.webp" data-caption="ChangeQuery and DamageQuery" aria-label="Enlarge dataset and task overview"><img src="assets/paper/overview.webp" alt="DamageQuery dataset statistics and ChangeQuery results for damage assessment, regional description, and oriented localization" width="3243" height="1256" fetchpriority="high"></button></figure>
+    </section>
+
+    <section class="section wrap" id="overview">
+      <div class="section-heading"><span class="section-number">01 /</span><h2 data-i18n="overviewTitle">Overview</h2></div>
+      <p class="overview-copy" data-i18n="overviewText">ChangeQuery answers building-damage questions from pre-event optical and post-event SAR imagery using UG-BDF fusion. DamageQuery provides mask-grounded supervision for scene summaries, regional counts, and oriented localization.</p>
+      <div class="dataset-stats" aria-label="DamageQuery dataset statistics"><div><strong>68,336</strong><span data-i18n="imagePairs">Optical–SAR image pairs</span></div><div><strong>478,352</strong><span data-i18n="qaPairs">Question–answer pairs</span></div><div><strong>15</strong><span data-i18n="scenarios">Disaster scenarios</span></div><div><strong>3</strong><span data-i18n="damageClasses">Building damage classes</span></div></div>
+    </section>
+
+    <section class="demo-section" id="explore">
+      <div class="wrap">
+        <div class="section-heading"><span class="section-number">02 /</span><h2 data-i18n="demoTitle">Ask. Compare. Inspect.</h2></div>
+        <div class="task-tabs" role="tablist" aria-label="Question type"><button role="tab" id="tab-summary" aria-controls="demo-panel" aria-selected="true" data-task="damage_summary"><span class="tab-no">01</span><span data-i18n="summaryTask">Damage summary</span></button><button role="tab" id="tab-region" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-task="regional_description"><span class="tab-no">02</span><span data-i18n="regionalTask">Regional description</span></button><button role="tab" id="tab-location" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-task="coordinate_localization"><span class="tab-no">03</span><span data-i18n="localizationTask">Coordinate localization</span></button></div>
+        <div class="demo-card" id="demo-panel" role="tabpanel" aria-labelledby="tab-summary">
+          <div class="demo-toolbar"><div class="case-controls"><span data-i18n="caseLabel">Image pair</span><div id="case-buttons" aria-label="Choose image pair"></div></div><button class="text-button" id="toggle-playback" aria-pressed="false" data-i18n="pauseVideo">Pause</button></div>
+          <div class="inline-video"><video id="demo-video" autoplay loop muted playsinline preload="metadata" controls controlslist="nodownload noremoteplayback" disablepictureinpicture aria-label="Recorded ChangeQuery inference showcase"></video></div>
+          <details class="inspect-details"><summary data-i18n="inspectAnswers">Compare prediction &amp; reference</summary>
+          <div class="query"><span class="query-mark" aria-hidden="true">Q</span><p id="question"></p></div>
+          <div class="demo-grid">
+            <div class="evidence">
+              <div class="image-pair"><figure><div class="image-label"><span class="tiny-dot optical"></span><span data-i18n="preImage">Pre-event · Optical</span></div><div class="image-stage"><img id="pre-image" alt="Pre-disaster optical image" width="256" height="256"></div></figure><figure><div class="image-label"><span class="tiny-dot sar"></span><span data-i18n="postImage">Post-event · SAR</span></div><div class="image-stage"><img id="post-image" alt="Post-disaster SAR image" width="256" height="256"><svg id="box-overlay" viewBox="0 0 256 256" aria-label="Oriented bounding boxes" role="img"></svg></div></figure></div>
+              <div class="box-controls" id="box-controls" hidden><label><input type="checkbox" id="show-gt" checked><span class="legend-line gt"></span><span data-i18n="reference">Reference</span> <span id="gt-count"></span></label><label><input type="checkbox" id="show-pred" checked><span class="legend-line pred"></span><span data-i18n="prediction">Prediction</span> <span id="pred-count"></span></label></div>
+              <button class="still-button" id="view-still"><span data-i18n="viewStill">View original showcase</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="answer-area"><div class="answer-tabs" role="tablist" aria-label="Answer source"><button id="answer-prediction" role="tab" aria-controls="answer-panel" aria-selected="true" data-answer="prediction" data-i18n="modelAnswer">Model prediction</button><button id="answer-reference" role="tab" aria-controls="answer-panel" aria-selected="false" tabindex="-1" data-answer="gt" data-i18n="referenceAnswer">Reference answer</button></div><div role="tabpanel" id="answer-panel" aria-labelledby="answer-prediction"><div id="answer" class="answer" tabindex="0"></div></div></div>
+          </div>
+          </details>
+        </div>
+        <p class="footnote" data-i18n="demoNote">Recorded no-damage examples, including an empty-building case.</p>
+        <noscript><p>Enable JavaScript to view the examples.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section wrap" id="method">
+      <div class="section-heading"><span class="section-number">03 /</span><h2 data-i18n="methodTitle">Method</h2></div>
+      <figure class="paper-figure"><button class="figure-button" data-zoom="assets/paper/figure-15.jpg" data-caption="ChangeQuery architecture" aria-label="Enlarge ChangeQuery architecture"><img src="assets/paper/figure-15.jpg" alt="ChangeQuery architecture with separate optical and SAR encoders, UG-BDF, projection, and a language decoder" width="1431" height="534" loading="lazy"></button></figure>
+      <div class="method-steps"><article><span>01</span><h3 data-i18n="step1Title">Bidirectional alignment</h3><p data-i18n="step1Text">Cross-attention captures optical–SAR differences in both directions.</p></article><article><span>02</span><h3 data-i18n="step2Title">Adaptive fusion</h3><p data-i18n="step2Text">Token-wise routing combines two update paths.</p></article><article><span>03</span><h3 data-i18n="step3Title">Gated residuals</h3><p data-i18n="step3Text">Fused updates retain the original modality context.</p></article></div>
+      <details class="method-detail"><summary data-i18n="fusionDetail">UG-BDF details</summary><figure><button class="figure-button" data-zoom="assets/paper/figure-16.jpg" data-caption="UG-BDF computation" aria-label="Enlarge UG-BDF computation"><img src="assets/paper/figure-16.jpg" alt="UG-BDF bidirectional attention, uncertainty-guided dual-path fusion, and gated residual injection" width="692" height="523" loading="lazy"></button></figure></details>
+    </section>
+
+    <section class="section dataset-section" id="dataset"><div class="wrap">
+      <div class="section-heading"><span class="section-number">04 /</span><h2 data-i18n="datasetTitle">DamageQuery</h2></div>
+      <figure class="paper-figure"><button class="figure-button" data-zoom="assets/paper/figure-06.jpg" data-caption="DamageQuery annotation pipeline · Figure 2" aria-label="Enlarge DamageQuery annotation pipeline"><img src="assets/paper/figure-06.jpg" alt="DamageQuery pipeline from optical–SAR image pairs and damage masks through region partitioning to grounded instructions" width="1429" height="498" loading="lazy"></button></figure>
+      <div class="dataset-facts"><div><h3 data-i18n="zonesTitle">Five spatial zones</h3><p data-i18n="zonesText">Top · Central · Bottom · Left · Right</p></div><div><h3 data-i18n="classesTitle">Three building states</h3><p><span class="class-dot intact"></span><span data-i18n="intact">Intact</span><span class="class-dot damaged"></span><span data-i18n="damaged">Damaged</span><span class="class-dot destroyed"></span><span data-i18n="destroyed">Destroyed</span></p></div><div><h3 data-i18n="eventsTitle">Three scenario categories</h3><p data-i18n="eventsText">Natural · Human-induced · Conflict</p></div></div>
+      <details class="dataset-detail"><summary data-i18n="datasetExamples">View representative dataset examples</summary><figure><button class="figure-button" data-zoom="assets/paper/figure-07.jpg" data-caption="Representative DamageQuery examples · Figure 2" aria-label="Enlarge dataset examples"><img src="assets/paper/figure-07.jpg" alt="Dataset examples with optical and SAR images, damage masks, questions, and reference answers across three scenario categories" width="1068" height="579" loading="lazy"></button></figure></details>
+    </div></section>
+
+    <section class="section wrap" id="results">
+      <div class="section-heading"><span class="section-number">05 /</span><h2 data-i18n="resultsTitle">Results</h2></div>
+      <p class="section-intro" data-i18n="resultsIntro">Qwen3.5-9B · 2,145 test image pairs · 6,435 single-turn questions</p>
+      <div class="result-highlights"><article><span class="metric-category" data-i18n="regionalTask">Regional description</span><strong>82.25<span>%</span></strong><h3>ROUGE-L</h3></article><article><span class="metric-category" data-i18n="counting">Regional counting</span><strong>88.58<span>%</span></strong><h3 data-i18n="countAccuracy">Count-field accuracy</h3></article><article><span class="metric-category" data-i18n="localizationTask">Coordinate localization</span><strong>44.01<span>%</span></strong><h3>Micro-F1 @ IoU 0.50</h3></article></div>
+      <div class="results-showcase" id="results-showcase" role="region" aria-roledescription="carousel" aria-label="Experimental results">
+        <div class="results-tabs" role="tablist" aria-label="Experimental results"><button id="table-comparison" role="tab" aria-controls="comparison-panel" aria-selected="true" data-table="comparison" data-i18n="comparison">Model comparison</button><button id="table-structured" role="tab" aria-controls="structured-panel" aria-selected="false" tabindex="-1" data-table="structured" data-i18n="structured">Structured evaluation</button><button id="table-ablation" role="tab" aria-controls="ablation-panel" aria-selected="false" tabindex="-1" data-table="ablation" data-i18n="ablation">Component ablations</button></div>
+        <div class="results-stage" id="results-stage">
+          <div id="comparison-panel" role="tabpanel" aria-labelledby="table-comparison" class="results-panel is-active" aria-hidden="false">
+            <p class="table-context" data-i18n="comparisonContext">6,435 questions · Scores in %</p>
+            <div class="animated-chart" id="comparison-chart"></div>
+            <details class="result-values"><summary data-i18n="viewValues">View exact values</summary><div class="table-scroll"><table><thead><tr><th scope="col" data-i18n="method">Method</th><th scope="col">ROUGE-L ↑</th><th scope="col">METEOR ↑</th><th scope="col">ST5-SCS ↑</th></tr></thead><tbody id="comparison-rows"></tbody></table></div></details>
+          </div>
+          <div id="structured-panel" role="tabpanel" aria-labelledby="table-structured" class="results-panel" aria-hidden="true" inert>
+            <p class="table-context" data-i18n="structuredContext">Numerical and spatial evaluation</p>
+            <div class="animated-chart" id="structured-chart"></div>
+            <details class="result-values"><summary data-i18n="viewValues">View exact values</summary><div class="table-scroll"><table><thead><tr><th scope="col" data-i18n="task">Task</th><th scope="col" data-i18n="metric">Metric</th><th scope="col" data-i18n="score">Score</th></tr></thead><tbody id="structured-rows"></tbody></table></div></details>
+          </div>
+          <div id="ablation-panel" role="tabpanel" aria-labelledby="table-ablation" class="results-panel" aria-hidden="true" inert>
+            <p class="table-context" data-i18n="ablationContext">Micro-F1 @ IoU 0.50</p>
+            <div class="animated-chart" id="ablation-chart"></div>
+            <details class="result-values"><summary data-i18n="viewValues">View exact values</summary><div class="table-scroll"><table><thead><tr><th scope="col" data-i18n="variant">Variant</th><th scope="col">ROUGE-L ↑</th><th scope="col">METEOR ↑</th><th scope="col">ST5-SCS ↑</th><th scope="col">Micro-F1 ↑</th></tr></thead><tbody id="ablation-rows"></tbody></table></div></details>
+          </div>
+        </div>
+        <div class="results-controls">
+          <div class="results-dots" aria-label="Select results panel"><button data-result-dot="0" aria-label="Model comparison" aria-current="true"></button><button data-result-dot="1" aria-label="Structured evaluation" aria-current="false"></button><button data-result-dot="2" aria-label="Component ablations" aria-current="false"></button></div>
+          <span id="results-position" aria-live="off">01 / 03</span>
+          <button id="results-autoplay" class="text-button" data-i18n="pauseResults">Pause rotation</button>
+          <button id="results-prev" class="result-arrow" aria-label="Previous results panel">←</button><button id="results-next" class="result-arrow" aria-label="Next results panel">→</button>
+        </div>
+        <div class="results-progress" aria-hidden="true"><span id="results-progress-fill"></span></div>
+        <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+      </div>
+    </section>
+
+    <section class="section wrap citation-section" id="citation-section">
+      <div class="citation-head"><div class="section-heading"><span class="section-number">06 /</span><h2 data-i18n="citationTitle">Citation</h2></div><button class="text-button" id="copy-citation" data-i18n="copyCitation">Copy BibTeX</button></div>
+      <pre id="citation">@misc{sun2026changequeryadvancingremotesensing,
+      title={ChangeQuery: Advancing Remote Sensing Change Analysis for Natural and Human-Induced Disasters from Visual Detection to Semantic Understanding},
+      author={Dongwei Sun and Jing Yao and Kan Wei and Xiangyong Cao and Chen Wu and Zhenghui Zhao and Pedram Ghamisi and Jun Zhou and Jón Atli Benediktsson},
+      year={2026},
+      eprint={2604.22333},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2604.22333},
+}</pre>
+    </section>
+  </main>
+  <footer class="wrap"><a class="footer-brand" href="#">ChangeQuery<span>.</span></a><a href="https://github.com/sundongwei/ChangeQuery" target="_blank" rel="noopener">GitHub ↗</a></footer>
+  <dialog id="media-dialog"><div class="dialog-head"><p id="media-caption"></p><button id="close-dialog" aria-label="Close viewer">✕</button></div><div id="media-content"></div></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
